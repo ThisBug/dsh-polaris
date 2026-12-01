@@ -533,3 +533,10 @@
 /* v37b 偏离 NEW 徽章 + 折叠态间距 */
 .ns-new{font-size:9.5px;padding:0 5px;border-radius:6px;background:rgba(255,120,90,.9);color:#1a0a06;font-weight:700;letter-spacing:.5px;margin-left:4px}
 .ns-panel[data-theme="light"] .ns-new{background:#e2503a;color:#fff}
+
+/* 项目级暂停约束注入开关 */
+.ns-pause{flex:none;margin-left:auto;font-size:11px}
+.ns-pause.on{background:rgba(255,159,67,.28);color:#ffcf9a;border:1px solid rgba(255,159,67,.5)}
+.ns-panel[data-theme="light"] .ns-pause.on{background:#ffedd5;color:#9a5b00;border-color:#f0b27a}
+.ns-paused-note{margin:0 0 10px;padding:9px 11px;border-radius:10px;font-size:11.5px;line-height:1.6;background:rgba(255,159,67,.14);border:1px solid rgba(255,159,67,.4);color:#ffd8a8}
+.ns-panel[data-theme="light"] .ns-paused-note{background:#fff5e6;border-color:#f0b27a;color:#8a5300}
