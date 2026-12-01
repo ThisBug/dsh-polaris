@@ -348,34 +348,6 @@ insert:
 
 ---
 
-## 也能当 skill 用（不装插件也能用）
-
-仓库里的 `skill/` 是一个**零依赖的 skill 版本**：只有 `SKILL.md` + 一个 `northstar.cjs`，
-用命令行读写**同一个 `ledger.json`**。
-
-```bash
-# 装到本机 skill 目录（DSH / Claude Code 等都认这个位置）
-cp -r skill ~/.agents/skills/northstar
-
-# 直接用
-node ~/.agents/skills/northstar/scripts/northstar.cjs status
-node ~/.agents/skills/northstar/scripts/northstar.cjs add \
-  --title "异常与空态审阅" --source "用户指令" \
-  --detail "断网/空数据/超长文本时的表现，验收：每种情况有明确提示"
-```
-
-| | 插件 | skill |
-|---|---|---|
-| 系统提示自动注入 | ✅ | ❌（靠约定每轮跑 `status`） |
-| 红线随对话送达 | ✅ 自动 | ⚠️ 需手动 |
-| 悬浮窗 / 网页看板 | ✅ | ❌ |
-| `northstar_*` 工具 | ✅ | ❌（用 CLI 代替） |
-| 依赖 | DSH + cordis 配置 | **只要 node** |
-| 换机器 / 换 AI 工具 | 需重装插件 | 拷目录即可 |
-
-两边**读写同一份数据**：插件登记的项 CLI 能看到，CLI 改的状态悬浮窗刷新后也能看到。
-命令行细节见 [skill/SKILL.md](skill/SKILL.md)。
-
 ## 六、目录结构
 
 ```
@@ -397,8 +369,6 @@ test/run12.cjs     真实配置下的刷新链路：写入后 API 立即返回�
 test/run13.cjs     构建戳：API 返回 build / 面板显示版本
 test/shots.cjs     一键重出 docs/ 里的全套截图
 test/mock*.json    中性演示数据（D:/Work/demo、D:/Work/second）
-skill/SKILL.md     可移植版 skill 说明
-skill/scripts/     零依赖 CLI（northstar.cjs，只要 node）
 docs/              截图
 ```
 
